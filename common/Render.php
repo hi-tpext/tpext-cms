@@ -658,7 +658,7 @@ EOT;
     }
 
     /**
-     * 渲染主题错误页：主题根目录存在error.html时使用（内置 error_code、error_msg、page_title 等变量，
+     * 渲染主题错误页：common/error.html存在时使用（内置 error_code、error_msg、page_title 等变量，
      * 可正常使用标签与公共部件如navi/footer），否则返回null由调用方回退内置样式
      *
      * @param array|CmsTemplate $template
@@ -668,7 +668,7 @@ EOT;
      */
     public function errorPage($template, $code, $msg)
     {
-        $file = App::getRootPath() . 'theme' . DIRECTORY_SEPARATOR . $template['view_path'] . DIRECTORY_SEPARATOR . 'error.html';
+        $file = App::getRootPath() . 'theme' . DIRECTORY_SEPARATOR . $template['view_path'] . DIRECTORY_SEPARATOR . 'common' . DIRECTORY_SEPARATOR . 'error.html';
 
         if (!is_file($file)) {
             return null;

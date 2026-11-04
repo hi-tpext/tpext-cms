@@ -29,7 +29,7 @@ class Page
     protected $cacheTime = 3600 * 24 * 7;
 
     /**
-     * 错误页：主题存在error.html时渲染主题模板(带站点导航)，否则回退内置样式
+     * 错误页：主题存在common/error.html时渲染主题模板(带站点导航)，否则回退内置样式
      *
      * @param array|CmsTemplate|null $template
      * @param int $code 404|403|500

@@ -105,6 +105,10 @@ class CmsTemplate extends Model
                     file_put_contents($view_path . '/common/layout.html', file_get_contents($rootPath . 'tpl/layout.html'));
                 }
             }
+            if (!is_file($view_path . '/common/error.html')) {
+                $text = self::getTemplatePart('tpl/error.html');
+                file_put_contents($view_path . '/common/error.html', str_replace('<!--__content__-->', $text, $newTpl));
+            }
             if (!is_dir($view_path . '/dynamic')) {
                 if (mkdir($view_path . '/dynamic', 0775, true)) {
                     $text = self::getTemplatePart('tpl/tag.html');
@@ -132,10 +136,6 @@ class CmsTemplate extends Model
                     $text = self::getTemplatePart('tpl/single.html') . PHP_EOL . self::getTemplatePart('tpl/map.html');
                     file_put_contents($view_path . '/contact.html', str_replace('<!--__content__-->', $text, $newTpl));
                 }
-            }
-            if (!is_file($view_path . '/error.html')) {
-                $text = self::getTemplatePart('tpl/error.html');
-                file_put_contents($view_path . '/error.html', str_replace('<!--__content__-->', $text, $newTpl));
             }
         } catch (\Throwable $e) {
             trace('initPath error:' . $e->__tostring(), 'error');
