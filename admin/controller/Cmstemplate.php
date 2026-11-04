@@ -170,8 +170,11 @@ class Cmstemplate extends Controller
         $builder = new TemplaBuilder;
         $templates = $this->dataModel->select();
         foreach ($templates as $template) {
-            $builder->clearHtml($template);
-            $msgs[] = '已清除' . $template['prefix'] . '路径下的channel、content、index的html';
+            if ($builder->clearHtml($template)) {
+                $msgs[] = '已清除' . $template['prefix'] . '路径下的channel、content、index的html';
+            } else {
+                $msgs[] = '跳过' . $template['prefix'] . '（路径非法或越界，详见日志）';
+            }
         }
         return $this->builder()->layer()->closeRefresh(1, implode('、', $msgs));
     }

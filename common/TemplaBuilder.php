@@ -417,28 +417,35 @@ class TemplaBuilder
     /**
      * 清除已生成的html文件
      * @param array $template
-     * @return void
+     * @return bool true=已清除（或本就无静态页）；false=因路径非法/越界被拒绝
      */
     public function clearHtml($template)
     {
+        $prefix = $template['prefix'];
+
         //空串/非法prefix（如../）会拼出public本身或越界路径，删除整站文件，一律拒绝
-        if (!PathGuard::safePrefix($template['prefix'])) {
-            trace('跳过清除：模板[id=' . $template['id'] . ']prefix非法：' . var_export($template['prefix'], true), 'error');
-            return;
+        if (!PathGuard::safePrefix($prefix)) {
+            trace('跳过清除：模板[id=' . $template['id'] . ']prefix非法：' . var_export($prefix, true), 'error');
+            return false;
         }
 
-        $outPath = App::getPublicPath() . str_replace(['\\', '/'], DIRECTORY_SEPARATOR, $template['prefix']);
+        $outPath = App::getPublicPath() . str_replace(['\\', '/'], DIRECTORY_SEPARATOR, $prefix);
 
-        if ($template['prefix'] != '/') {
-            //realpath解析须严格位于public内（防软链越界），目录不存在则跳过
+        if ($prefix != '/') {
+            if (!is_dir($outPath)) {
+                //未生成过静态页或目录已清理：无产物可删，不是错误
+                trace('跳过清除：模板[id=' . $template['id'] . ']静态目录不存在：' . $prefix, 'info');
+                return true;
+            }
+            //realpath解析须严格位于public内（防软链越界）
             $publicReal = realpath(App::getPublicPath());
-            $outReal = is_dir($outPath) ? realpath($outPath) : false;
-            if ($outReal === false || $outReal === $publicReal || strpos($outReal, $publicReal . DIRECTORY_SEPARATOR) !== 0) {
-                trace('跳过清除：模板[id=' . $template['id'] . ']路径越界或不存在：' . $template['prefix'], 'error');
-                return;
+            $outReal = realpath($outPath);
+            if ($publicReal === false || $outReal === false || $outReal === $publicReal || strpos($outReal, $publicReal . DIRECTORY_SEPARATOR) !== 0) {
+                trace('跳过清除：模板[id=' . $template['id'] . ']路径越界：' . $prefix, 'error');
+                return false;
             }
             Tool::deleteDir($outPath);
-            return;
+            return true;
         }
         //清除首页
         if (is_file($outPath . 'index.html')) {
@@ -460,6 +467,7 @@ class TemplaBuilder
                 @unlink($outPath . $file);
             }
         }
+        return true;
     }
 
     /**
