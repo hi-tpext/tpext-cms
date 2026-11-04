@@ -191,7 +191,7 @@ class CmsTemplateHtml extends Model
         //排除静态资源文件夹
         $excludDirs = ['images', 'fonts', 'font', 'img', 'lib', 'node_modules', 'components', 'dist', 'release', 'cache', 'runtime'];
 
-        $dirIterator = new \RecursiveDirectoryIterator($templatePath . DIRECTORY_SEPARATOR . '/static', \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS);
+        $dirIterator = new \RecursiveDirectoryIterator($templatePath . '/static', \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS);
         $filterIterator = new DirFilter($dirIterator, $excludDirs);
         $iterator = new \RecursiveIteratorIterator($filterIterator);
 

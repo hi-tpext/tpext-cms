@@ -97,7 +97,7 @@ button {
   display: block;
   clear: both;
   padding: 20px 0 48px;
-  min-height: calc(100vh - 420px);
+  min-height: calc(100vh - 377px);
 }
 
 .main-content {
