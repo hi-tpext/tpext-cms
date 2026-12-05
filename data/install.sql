@@ -4,10 +4,12 @@ CREATE TABLE IF NOT EXISTS `__PREFIX__cms_channel`  (
   `full_name` varchar(255) NOT NULL DEFAULT '' COMMENT '完整类目名称',
   `parent_id` int(10) unsigned NOT NULL DEFAULT 0 COMMENT '上级ID',
   `logo` varchar(255) NOT NULL DEFAULT '' COMMENT '封面图',
+  `logo_s` varchar(255) NOT NULL DEFAULT '' COMMENT '封面副图',
   `type` tinyint(1) NOT NULL DEFAULT 1 COMMENT '栏目类型',
   `link` varchar(255) NOT NULL DEFAULT '' COMMENT '跳转链接',
   `deep` tinyint(2) unsigned NOT NULL DEFAULT 0 COMMENT '层级',
   `path` varchar(55) NOT NULL DEFAULT '' COMMENT '层级路径',
+  `extend_table` VARCHAR(55) NOT NULL DEFAULT '' COMMENT '附加表',
   `model_ids` varchar(55) NOT NULL DEFAULT '1' COMMENT '允许的模型',
   `channel_path` varchar(55) NOT NULL DEFAULT '[id]' COMMENT '栏目路径',
   `content_path` varchar(55) NOT NULL DEFAULT '[id]' COMMENT '内容路径',
@@ -41,6 +43,7 @@ CREATE TABLE IF NOT EXISTS `__PREFIX__cms_content`  (
   `keywords` varchar(255) NOT NULL DEFAULT '' COMMENT '关键字',
   `link` varchar(255) NOT NULL DEFAULT '' COMMENT '跳转链接',
   `logo` varchar(255) NOT NULL DEFAULT '' COMMENT '封面图',
+  `logo_s` varchar(255) NOT NULL DEFAULT '' COMMENT '封面副图',
   `publish_time` datetime NOT NULL DEFAULT '2020-01-01 00:00:00' COMMENT '发布时间',
   `sort` int(10) unsigned NOT NULL DEFAULT 0 COMMENT '排序',
   `is_show` tinyint(1) unsigned NOT NULL DEFAULT 1 COMMENT '是否显示',
@@ -67,6 +70,7 @@ CREATE TABLE IF NOT EXISTS `__PREFIX__cms_position`  (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '位置ID',
   `name` varchar(55) NOT NULL COMMENT '类目名称',
   `logo` varchar(255) NOT NULL DEFAULT '' COMMENT '封面图',
+  `logo_s` varchar(255) NOT NULL DEFAULT '' COMMENT '封面副图',
   `type` tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '类型',
   `is_show` tinyint(1) unsigned NOT NULL DEFAULT '1' COMMENT '是否显示',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
@@ -83,6 +87,7 @@ CREATE TABLE IF NOT EXISTS `__PREFIX__cms_banner` (
   `position_id` int(10) NOT NULL DEFAULT 0 COMMENT '位置',
   `description` varchar(255) NOT NULL DEFAULT '' COMMENT '摘要',
   `image` varchar(255) NOT NULL DEFAULT '' COMMENT '轮播图片',
+  `image_s` varchar(255) NOT NULL DEFAULT '' COMMENT '轮播副图片',
   `link` varchar(255) NOT NULL DEFAULT '' COMMENT '跳转链接',
   `sort` int(10) unsigned NOT NULL DEFAULT 0 COMMENT '排序',
   `is_show` tinyint(1) unsigned NOT NULL DEFAULT 1 COMMENT '是否显示',
@@ -97,6 +102,7 @@ CREATE TABLE IF NOT EXISTS `__PREFIX__cms_tag` (
   `name` varchar(55) NOT NULL DEFAULT '' COMMENT '标签名称',
   `description` varchar(255) NOT NULL DEFAULT '' COMMENT '摘要',
   `logo` varchar(255) NOT NULL DEFAULT '' COMMENT '封面图',
+  `logo_s` varchar(255) NOT NULL DEFAULT '' COMMENT '封面副图',
   `sort` int(10) unsigned NOT NULL DEFAULT 0 COMMENT '排序',
   `is_show` tinyint(1) unsigned NOT NULL DEFAULT 1 COMMENT '是否显示',
   `create_time` datetime NOT NULL DEFAULT '2020-01-01 00:00:00' COMMENT '添加时间',
@@ -261,7 +267,3 @@ INSERT INTO `__PREFIX__cms_content_model_field` (`id`, `model_id`, `name`, `comm
 (21, 3, 'content', '视频描述', '', 'editor', 'auto', '', 0, '2024-12-13 22:24:45', '2024-12-16 11:17:48'),
 (22, 3, 'attachments', '视频', '', 'file', 'main_left', 'required', 0, '2024-12-13 22:24:45', '2024-12-16 11:15:51'),
 (23, 3, 'logo', '封面图', '视频封面', 'auto', 'main_left', '', 0, '2024-12-16 11:17:48', '2024-12-16 11:39:49');
-
-/** 2.2.0 **/
-ALTER TABLE `__PREFIX__cms_channel`
-	ADD COLUMN `extend_table` VARCHAR(55) NOT NULL DEFAULT '' COMMENT '附加表' AFTER `path`;

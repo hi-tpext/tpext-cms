@@ -29,9 +29,6 @@ class CmsContentModel extends Model
 
     public static function onAfterWrite($data)
     {
-        if (!isset($data['id'])) {
-            return;
-        }
         Cache::deleteTag('cms_content_model_field');
     }
 

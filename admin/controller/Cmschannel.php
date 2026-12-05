@@ -177,6 +177,7 @@ class Cmschannel extends Controller
         $form->text('name', '名称')->required();
         $form->select('parent_id', '上级')->required()->options($tree)->default(input('parend_id'));
         $form->image('logo', '封面图');
+        $form->image('logo_s', '封面副图');
         $form->radio('type', '类型')->default(1)->options([1 => '不限', 2 => '目录', 3 => '分类'])
             ->required()->help('目录有下级，不能存文章。分类无下级，只能存文章')->blockStyle();
         $form->checkbox('model_ids', '内容模型')->optionsData(CmsContentModel::select(), 'name')
@@ -286,6 +287,7 @@ class Cmschannel extends Controller
             'parent_id',
             'model_ids',
             'logo',
+            'logo_s',
             'pagesize',
             'link',
             'is_show',

@@ -109,6 +109,7 @@ class Cmstag extends Controller
 
         $form->text('name', '名称')->required();
         $form->image('logo', '封面图片');
+        $form->image('logo_s', '封面副图');
         $form->textarea('description', '描述')->maxlength(255);
         $form->text('link', '链接');
         $form->switchBtn('is_show', '显示')->default(1);
@@ -127,6 +128,7 @@ class Cmstag extends Controller
             'id',
             'name',
             'logo',
+            'logo_s',
             'description',
             'link',
             'is_show',

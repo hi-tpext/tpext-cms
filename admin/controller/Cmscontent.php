@@ -381,7 +381,7 @@ class Cmscontent extends Controller
     {
         $specs = [
             'main_left' => ['tags', 'keywords', 'description', '@custom', 'attachments', 'content'],
-            'main_right' => ['logo', 'author', 'source', '@html', '@custom', 'attachments', 'is_show', 'click', 'sort', '@html', 'attr', 'publish_time', '@times'],
+            'main_right' => ['logo', 'logo_s', 'author', 'source', '@html', '@custom', 'attachments', 'is_show', 'click', 'sort', '@html', 'attr', 'publish_time', '@times'],
             'extend' => ['link', 'mention_ids', '@custom', 'attachments'],
         ];
 
@@ -405,6 +405,14 @@ class Cmscontent extends Controller
             'logo' => [
                 'displayer' => 'image',
                 'label' => '封面图',
+                'readonly' => true,
+                'extra' => function ($f) {
+                    $f->mediumSize();
+                }
+            ],
+            'logo_s' => [
+                'displayer' => 'image',
+                'label' => '封面副图',
                 'readonly' => true,
                 'extra' => function ($f) {
                     $f->mediumSize();

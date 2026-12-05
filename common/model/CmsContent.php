@@ -159,7 +159,8 @@ class CmsContent extends Model
                     'description' => $data['description'] ?? '',
                     'author' => $data['author'] ?? '',
                     'source' => $data['source'] ?? '',
-                    'logo' => $data['logo'] ?? ''
+                    'logo' => $data['logo'] ?? '',
+                    'logo_s' => $data['logo_s'] ?? ''
                 ]);
         }
 

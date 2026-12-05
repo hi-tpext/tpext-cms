@@ -1,0 +1,14 @@
+ALTER TABLE `__PREFIX__cms_channel`
+	ADD COLUMN `logo_s` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '封面副图' AFTER `logo`;
+
+ALTER TABLE `__PREFIX__cms_content`
+	ADD COLUMN `logo_s` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '封面副图' AFTER `logo`;
+
+ALTER TABLE `__PREFIX__cms_banner`
+	ADD COLUMN `image_s` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '轮播副图片' AFTER `image`;
+
+ALTER TABLE `__PREFIX__cms_position`
+	ADD COLUMN `logo_s` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '封面副图' AFTER `logo`;
+
+ALTER TABLE `__PREFIX__cms_tag`
+	ADD COLUMN `logo_s` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '封面副图' AFTER `logo`;

@@ -3,6 +3,7 @@
 namespace tpext\cms\admin\controller;
 
 use think\Controller;
+use tpext\cms\common\Cache;
 use tpext\cms\common\Module;
 use tpext\builder\traits\actions;
 use tpext\manager\common\logic\DbLogic;
@@ -289,6 +290,9 @@ class Cmscontentmodel extends Controller
         }
 
         CmsContentModelField::where('model_id', $id)->whereNotIn('name', $fieldNames)->delete();
+
+        //停用字段是query级删除，不触发模型事件，这里按文档约定的"后台Query级操作补刀"清一次
+        Cache::deleteTag('cms_content_model_field');
 
         return $this->builder()->layer()->closeRefresh(1, __blang('builder_save_succeeded'));
     }

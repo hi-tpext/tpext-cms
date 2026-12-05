@@ -127,6 +127,7 @@ class Cmsbanner extends Controller
         $form->textarea('description', '摘要')->maxlength(255);
         $form->text('link', '链接')->maxlength(255)->default('#');
         $form->image('image', '图片')->mediumSize();
+        $form->image('image_s', '副图')->mediumSize()->help('可选，用于移动端、不同尺寸等场景');
         $form->number('sort', '排序')->default(0);
         $form->switchBtn('is_show', '显示')->default(1);
         if ($isEdit) {
@@ -151,6 +152,7 @@ class Cmsbanner extends Controller
             'description',
             'link',
             'image',
+            'image_s',
             'sort',
             'is_show',
         ], 'post');

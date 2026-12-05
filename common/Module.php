@@ -22,7 +22,7 @@ use tpext\cms\common\model\CmsTemplateHtml;
 
 class Module extends baseModule
 {
-    protected $version = '2.2.6';
+    protected $version = '2.2.7';
 
     protected $name = 'tpext.cms';
 
@@ -41,6 +41,7 @@ class Module extends baseModule
     protected $versions = [
         '1.0.1' => '',
         '2.2.0' => '2.2.0.sql',
+        '2.2.7' => '2.2.7.sql',
     ];
 
     /**

@@ -128,6 +128,7 @@ class Cmsposition extends Controller
 
         $form->text('name', '名称')->required();
         $form->image('logo', '封面图片');
+        $form->image('logo_s', '封面副图');
         $form->switchBtn('is_show', '显示')->default(1);
         $form->datetime('start_time', '开始时间')->required()->default(date('Y-m-d 00:00:00'));
         $form->datetime('end_time', '结束时间')->required()->default(date('Y-m-d 00:00:00', strtotime('+1year')));
@@ -146,6 +147,7 @@ class Cmsposition extends Controller
             'id',
             'name',
             'logo',
+            'logo_s',
             'is_show',
             'start_time',
             'end_time',
