@@ -86,9 +86,10 @@ class Page
      * @param int $id
      * @param int $tpl_id
      * @param int $page
+     * @param bool $useRequestParams 是否把当前请求的get参数带进分页链接；静态生成时为false
      * @return string
      */
-    public function channel($id, $tpl_id, $page = 1)
+    public function channel($id, $tpl_id, $page = 1, $useRequestParams = true)
     {
         $template = $this->template->where('id', $tpl_id)
             ->cache('cms_template_' . $tpl_id, $this->cacheTime, 'cms_template')
@@ -118,7 +119,7 @@ class Page
 
         $channel = Processer::detail($table, $channel);
         $render = new Render();
-        $res = $render->channel($template, $channel, $page);
+        $res = $render->channel($template, $channel, $page, $useRequestParams);
         if ($res['code'] == 0) {
             return $this->errorPage($template, 500, $res['msg']);
         }

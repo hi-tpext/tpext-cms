@@ -207,7 +207,8 @@ class TemplaBuilder
         if (empty($channel['channel_path']) || $channel['channel_path'] == '#') {
             return ['code' => 0, 'msg' => '[' . $channel['name'] . ']channel_path为空不生成页面'];
         } else {
-            $output = $page->channel($channel['id'], $template['id']);
+            //第4个参数false：静态生成，不使用当前请求的get参数(避免生成任务的参数写进分页链接)
+            $output = $page->channel($channel['id'], $template['id'], 1, false);
         }
 
         $outPath = Processer::getOutPath();

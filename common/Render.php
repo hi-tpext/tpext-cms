@@ -90,9 +90,10 @@ class Render
      * @param array|CmsTemplate $template
      * @param array|mixed $channel
      * @param int $page
+     * @param bool $useRequestParams 是否把当前请求的get参数带进分页链接和模板变量；静态生成时为false
      * @return array
      */
-    public function channel($template, $channel, $page = 1)
+    public function channel($template, $channel, $page = 1, $useRequestParams = true)
     {
         $tplHtml = $this->getHtml($template, 'channel', $channel['id']); //获取绑定的模板
 
@@ -117,12 +118,17 @@ class Render
 
                 $page_path = $template['prefix'] . Processer::resolveChannelPath($channel) . '-[PAGE].html';
 
-                $get = array_filter(request()->get());
+                //静态生成时不吃当前请求参数：否则生成任务的参数(template_id/types/from_channel_id等)
+                //会被拼进$page_path并写进静态页的分页链接
+                $get = $useRequestParams ? array_filter(request()->get()) : [];
                 $params = [];
 
                 if (!empty($get)) {
                     $params = $this->filterParams($get);
-                    $page_path .= '?' . http_build_query($params);
+                    $linkParams = array_diff_key($params, ['page' => 1]); //页码由$page_path的[PAGE]占位承担
+                    if (!empty($linkParams)) {
+                        $page_path .= '?' . http_build_query($linkParams);
+                    }
                     unset($params['page']); //分页页码不作为模板变量
                 }
 
